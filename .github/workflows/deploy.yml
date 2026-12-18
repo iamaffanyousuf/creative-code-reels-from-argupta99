@@ -16,6 +16,9 @@ permissions:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     defaults:
       run:
         working-directory: ./love-words-flower
@@ -27,11 +30,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: 'pnpm'
-          cache-dependency-path: love-words-flower/pnpm-lock.yaml
-      - run: pnpm install
+      - run: pnpm install --ignore-workspace --no-frozen-lockfile
       - run: pnpm run build
+      - run: |
+          mkdir -p pages-out/love-words-flower
+          cp -r dist/* pages-out/love-words-flower/
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: ./love-words-flower/dist
-      - uses: actions/deploy-pages@v4
+          path: ./love-words-flower/pages-out
+      - id: deployment
+        uses: actions/deploy-pages@v4
