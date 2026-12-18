@@ -11,9 +11,12 @@ There is no flower mesh anywhere. Every petal, sepal, leaf, the stem and the spi
 npm start              # installs, then starts Vite and opens the browser
 npm run dev            # dev server only
 npm run build:single   # one self-contained HTML file in dist-single/
+npm run build          # GitHub Pages build in dist/
 ```
 
-There's no on-screen UI. After the 30-second sequence you can drag to orbit and scroll to zoom. Press **R** to replay.
+GitHub Pages URL: `https://argupta99.github.io/creative-code-reels-from-argupta99/love-words-flower/`
+
+During the 30-second sequence, use **Skip** or press **Escape** / **S** to jump to the finished flower. After it finishes, you can drag to orbit, hold **Shift** and drag to pan, and scroll to zoom. Press **R** to replay.
 Dev-only URL helpers: `?seek=18&pause` freezes a moment, and `&view=radius,azimuth,elevation,targetY` sets the camera.
 
 ## Structure
